@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rigzin's Finance offers practical budgeting, savings, and debt guidance for everyday financial challenges in Bhutan.">
+    <title>Rigzin's Finance | Practical Financial Guidance</title>
+    <link rel="stylesheet" href="Rigz.css?v=20261225-1419">
+</head>
+<body>
+    <nav aria-label="Main navigation">
+        <a class="site-brand" href="index.html" aria-label="Rigzin's Finance home">Rigzin's <strong>Finance</strong></a>
+        <span class="active" aria-current="page">Home</span>
+        <a href="About.html">About</a>
+        <a href="goal.html">Goals</a>
+        <a href="Data.html">Data</a>
+        <a href="Contact.html">Contact</a>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Simple guidance. Realistic steps.</p>
+                <h1>Build a healthier relationship with your money</h1>
+                <p>Explore the real financial pressures of everyday life and find practical ways to budget, save, manage debt, and plan for the future.</p>
+            </div>
+            <img class="hero-image" src="rise.jpg" alt="Rising financial costs and everyday economic pressures" width="300" height="300">
+        </section>
+
+        <section class="support-banner" aria-label="Support message">
+            <h2>You do not need to face financial stress alone.</h2>
+            <p>Financial struggles happen to hardworking people. They do not reflect failure or worth. A realistic plan can begin with one small step.</p>
+        </section>
+
+        <section class="what-we-offer">
+            <p class="eyebrow">Start where you are</p>
+            <h2>What you will find here</h2>
+            <div class="feature-grid">
+                <article>
+                    <span aria-hidden="true">01</span>
+                    <h3>Understand everyday costs</h3>
+                    <p>Learn how rising living costs and poverty can affect food, housing, transport, health, and education.</p>
+                    <a href="Data.html">Explore economic data</a>
+                </article>
+                <article>
+                    <span aria-hidden="true">02</span>
+                    <h3>Create a monthly plan</h3>
+                    <p>Separate essential needs from wants and set realistic limits for spending and saving.</p>
+                    <button class="text-action" type="button" onclick="document.getElementById('budget-calculator').scrollIntoView({ behavior: 'smooth' });">Calculate your budget</button>
+                </article>
+                <article>
+                    <span aria-hidden="true">03</span>
+                    <h3>Take your next step</h3>
+                    <p>Build useful habits, find community support, and set goals that fit your situation and income.</p>
+                    <a href="goal.html">Read our goals</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="budget-layout" id="budget-calculator">
+            <div class="budget-guide">
+                <p class="eyebrow">A simple monthly check-in</p>
+                <h2>Know where your money is going</h2>
+                <ol>
+                    <li><strong>Record your income:</strong> Use your dependable monthly take-home amount.</li>
+                    <li><strong>List your expenses:</strong> Include housing, food, utilities, transport, health, and debt payments.</li>
+                    <li><strong>Choose a savings amount:</strong> Start with a comfortable amount you can maintain.</li>
+                    <li><strong>Review the balance:</strong> Adjust spending if the result is zero or negative.</li>
+                </ol>
+                <div class="budget-tip">
+                    <h3>Before you calculate</h3>
+                    <p>Separate expenses into <strong>essential needs</strong>, such as food and housing, and <strong>flexible spending</strong>, such as entertainment or extras.</p>
+                </div>
+                <div class="budget-tip">
+                    <h3>After you calculate</h3>
+                    <p>If there is a shortfall, check which flexible costs can be reduced first. If money remains, consider emergency savings or debt payments.</p>
+                </div>
+            </div>
+
+            <section class="calculator" aria-labelledby="calculator-title">
+                <h2 id="calculator-title">Monthly Budget Calculator</h2>
+                <p>Calculate your monthly finances and understand where your money goes.</p>
+
+                <label for="income">Monthly Income (Nu.)</label>
+                <input type="number" id="income" name="income" min="0" step="0.01" placeholder="Enter your income">
+
+                <label for="expenses">Monthly Expenses (Nu.)</label>
+                <input type="number" id="expenses" name="expenses" min="0" step="0.01" placeholder="Enter your expenses">
+
+                <label for="savings">Monthly Savings (Nu.)</label>
+                <input type="number" id="savings" name="savings" min="0" step="0.01" placeholder="Enter your savings">
+
+                <button type="button" onclick="calculateBudget()">Calculate</button>
+
+                <div id="result" aria-live="polite">
+                    <h3>Your Budget Summary</h3>
+                    <p id="budgetDetails">Enter your amounts and click Calculate.</p>
+                    <p id="remainingBalance"></p>
+                </div>
+            </section>
+        </section>
+
+        <section class="resources-section">
+            <h2>When you need help, ask early</h2>
+            <p>Useful support can include trusted family or friends, community organizations, local financial advisers, or public assistance programs.</p>
+            <p>Never share passwords, bank PINs, or complete financial account details through a website form.</p>
+            <a href="Contact.html">View contact and support information</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Rigzin's Finance. All rights reserved.</p>
+        <p>Contact: <a href="mailto:rigzinn93@gmail.com">rigzinn93@gmail.com</a></p>
+        <p>Designed by The Goat Rigzin</p>
+    </footer>
+
+    <script>
+    function formatMoney(amount) {
+        return "Nu. " + amount.toLocaleString(undefined, {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function calculateBudget() {
+        const incomeText = document.getElementById("income").value;
+        const expensesText = document.getElementById("expenses").value;
+        const savingsText = document.getElementById("savings").value;
+        const details = document.getElementById("budgetDetails");
+        const balance = document.getElementById("remainingBalance");
+
+        if (incomeText === "" || expensesText === "" || savingsText === "") {
+            details.textContent = "Please enter an amount in every field.";
+            balance.textContent = "";
+            return;
+        }
+
+        const income = Number(incomeText);
+        const expenses = Number(expensesText);
+        const savings = Number(savingsText);
+
+        if (!Number.isFinite(income) || !Number.isFinite(expenses) || !Number.isFinite(savings) ||
+            income < 0 || expenses < 0 || savings < 0) {
+            details.textContent = "Please enter valid amounts without negative numbers.";
+            balance.textContent = "";
+            return;
+        }
+
+        const remaining = income - expenses - savings;
+        details.textContent =
+            "Monthly Income: " + formatMoney(income) +
+            " | Monthly Expenses: " + formatMoney(expenses) +
+            " | Monthly Savings: " + formatMoney(savings);
+
+        if (remaining > 0) {
+            balance.textContent = "Remaining Balance: " + formatMoney(remaining);
+        } else if (remaining === 0) {
+            balance.textContent = "Remaining Balance: Nu. 0 - your income is fully allocated.";
+        } else {
+            balance.textContent = "Shortfall: " + formatMoney(Math.abs(remaining)) +
+                ". Review expenses or savings before making new commitments.";
+        }
+    }
+    </script>
+</body>
+</html>
